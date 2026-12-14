@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "XarrBrowserHome",
+  "version": "1.0.0",
+  "description": "Lightweight Apple Liquid Glass New Tab startpage for Brave & Chromium with macOS Dynamic Notch, live Windows media & synced lyrics, anime desktop pets, and video wallpapers.",
+  "icons": {
+    "16": "assets/logo/icon-16.png",
+    "48": "assets/logo/icon-48.png",
+    "128": "assets/logo/icon-128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  }
+}

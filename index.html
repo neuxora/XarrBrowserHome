@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dusk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wallpaper" id="wallpaper" aria-hidden="true"></div>
+  <video class="bg-video" id="bgVideo" muted loop playsinline autoplay hidden aria-hidden="true"></video>
+  <div class="wallpaper-scrim" id="wallpaperScrim" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="dynamic-island glass" id="dynamicIsland" aria-live="polite" aria-expanded="false">
+    <!-- Compact Hanging Notch Pill (Battery Ring | Clock / Media | Waveform) -->
+    <div class="di-compact" id="diCompact" role="button" tabindex="0" aria-label="Buka Dynamic Island">
+      <div class="di-compact-left">
+        <span class="di-batt-ring" id="diBattRing" title="Baterai" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.6"></circle>
+            <circle id="diBattArc" cx="12" cy="12" r="9" stroke="#30d158" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="10" transform="rotate(-90 12 12)"></circle>
+            <path id="diBattBolt" d="M13 7.5L9.5 13h3l-1 3.5L15 11h-3l1-3.5z" fill="currentColor"></path>
+          </svg>
+        </span>
+        <img class="di-mini-art" id="diMiniArt" alt="" hidden />
+        <span class="island-dot" id="islandDot" hidden aria-hidden="true"></span>
+      </div>
+      <div class="di-compact-center">
+        <span class="island-label" id="islandLabel" hidden>Halo</span>
+        <span class="island-value" id="islandValue">00:00</span>
+      </div>
+      <div class="di-compact-right">
+        <span class="di-wave" id="diWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="island-btn" id="islandActionBtn" hidden>Jeda</button>
+      </div>
+    </div>
+
+    <!-- Expanded Hanging Notch Body -->
+    <div class="di-tray-wrap" id="diTrayWrap" aria-hidden="true">
+      <div class="di-tray" id="diTray">
+        <div class="di-ambient-wash" id="diAmbientWash" aria-hidden="true"></div>
+
+        <!-- Top Notch Header Bar (Title | Battery + Date + Time | Waveform) -->
+        <div class="di-topbar">
+          <span class="di-page-title" id="diPageTitle">Media</span>
+          <div class="di-top-center">
+            <span class="di-batt-ring is-sm" id="diBattRingTop" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity="0.22" stroke-width="2.6"></circle>
+                <circle id="diBattArcTop" cx="12" cy="12" r="9" stroke="#30d158" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="10" transform="rotate(-90 12 12)"></circle>
+                <path id="diBattBoltTop" d="M13 7.5L9.5 13h3l-1 3.5L15 11h-3l1-3.5z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <span class="di-batt-pct" id="diBattPct" hidden>100%</span>
+            <span class="di-top-date" id="diTopDate">Sen 14 Des 2026</span>
+            <span class="di-top-time" id="diTopTime">00:00</span>
+          </div>
+          <span class="di-wave is-top" id="diWaveTop" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+
+        <!-- Main Carousel Body with Left / Right Arrows -->
+        <div class="di-body-wrap">
+          <button type="button" class="di-nav-arrow" id="diPrevPageBtn" aria-label="Halaman sebelumnya">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <div class="di-body">
+            <!-- Page 1: Media + Inline Top-Right Lyrics -->
+            <div class="di-pane" id="diPaneMedia" role="tabpanel">
+              <div class="di-media-col" id="diMediaSplit">
+                <div class="di-media-row">
+                  <div class="di-art-box">
+                    <img id="diArtImg" alt="Cover album" hidden />
+                    <svg id="diArtFallback" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 18V5l12-2v13"></path>
+                      <circle cx="6" cy="18" r="3"></circle>
+                      <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                  </div>
+                  <div class="di-media-meta">
+                    <div class="di-media-title" id="diMediaTitle">Tidak ada musik diputar</div>
+                    <div class="di-media-artist" id="diMediaArtist">Putar lagu di Windows untuk kontrol</div>
+                  </div>
+                  <div class="di-lyrics-box is-hidden" id="diLyricsBox">
+                    <div class="di-lyrics-scroll" id="diLyricsScroll"></div>
+                  </div>
+                </div>
+                <div class="di-media-progress">
+                  <span class="di-time-code" id="diElapsed">0:00</span>
+                  <div class="di-bar-track"><div class="di-bar-fill" id="diBarFill"></div></div>
+                  <span class="di-time-code" id="diRemaining">-0:00</span>
+                </div>
+                <div class="di-media-actions">
+                  <button type="button" class="di-icon-btn" id="diLyricsToggleBtn" aria-label="Tampilkan atau sembunyikan lirik" title="Lirik">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="13" y2="13"></line></svg>
+                  </button>
+                  <div class="di-transport">
+                    <button type="button" class="di-icon-btn" id="diPrevBtn" aria-label="Sebelumnya" title="Sebelumnya">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path></svg>
+                    </button>
+                    <button type="button" class="di-icon-btn di-play-btn" id="diPlayBtn" aria-label="Putar atau jeda" title="Putar atau jeda">
+                      <svg id="diPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg>
+                    </button>
+                    <button type="button" class="di-icon-btn" id="diNextBtn" aria-label="Berikutnya" title="Berikutnya">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path></svg>
+                    </button>
+                  </div>
+                  <button type="button" class="di-icon-btn" id="diOpenLyricsBtn" aria-label="Lirik layar penuh" title="Apple Music layar penuh">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Page 2: Shelf / Rak Cepat -->
+            <div class="di-pane" id="diPaneShelf" role="tabpanel" hidden>
+              <form class="di-shelf-form" id="diShelfForm" autocomplete="off">
+                <input type="text" id="diShelfInput" class="di-input" placeholder="Simpan link, teks, atau tarik ke notch..." maxlength="240" />
+                <button type="submit" class="di-pill-btn primary">Simpan</button>
+              </form>
+              <ul class="di-shelf-list" id="diShelfList"></ul>
+            </div>
+
+            <!-- Page 3: Pomodoro -->
+            <div class="di-pane" id="diPanePomodoro" role="tabpanel" hidden>
+              <div class="di-pomo-grid">
+                <div class="di-pomo-left">
+                  <div class="di-pomo-sub" id="diPomoSub">Fokus · Sesi 1 dari 4</div>
+                  <div class="di-pomo-clock" id="diTimerVal">25:00</div>
+                  <div class="di-pomo-status">
+                    <span id="diPomoDur">25 mnt</span>
+                    <span class="di-pomo-state" id="diPomoState">Siap</span>
+                  </div>
+                  <div class="di-bar-track"><div class="di-bar-fill is-pomo" id="diPomoBar"></div></div>
+                </div>
+                <div class="di-pomo-right">
+                  <div class="di-pomo-head">
+                    <span class="di-pomo-sub">Putaran ini</span>
+                    <div class="di-pomo-btns">
+                      <button type="button" class="di-pomo-start" id="diTimerToggle">Mulai</button>
+                      <button type="button" class="di-icon-btn" id="diTimerReset" aria-label="Reset timer" title="Reset">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="di-pomo-steps" id="diPomoSteps">
+                    <span class="is-current"><i></i><b>1</b></span>
+                    <span><i></i><b>2</b></span>
+                    <span><i></i><b>3</b></span>
+                    <span><i></i><b>4</b></span>
+                    <span><i></i><b>Pjg</b></span>
+                  </div>
+                  <div class="di-amb-inline" id="diAmbRow">
+                    <button type="button" class="di-mini-pill" data-di-amb="rain">Hujan</button>
+                    <button type="button" class="di-mini-pill" data-di-amb="cafe">Kafe</button>
+                    <button type="button" class="di-mini-pill" data-di-amb="fire">Api</button>
+                    <button type="button" class="di-mini-pill" data-di-amb="off">Mati</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Page 4: Today -->
+            <div class="di-pane" id="diPaneToday" role="tabpanel" hidden>
+              <div class="di-today-grid">
+                <div class="di-today-left">
+                  <div class="di-weather-card">
+                    <div class="di-weather-temp" id="diWeatherTemp">--°</div>
+                    <div class="di-weather-desc" id="diWeatherDesc">Cuaca saat ini</div>
+                  </div>
+                  <ul class="di-events-list" id="diEventsList"></ul>
+                </div>
+                <div class="di-today-right">
+                  <div class="di-week-label">MINGGU INI</div>
+                  <div class="di-week-strip" id="diWeekStrip"></div>
+                  <div class="di-task-summary" id="diTaskSummary">
+                    <span class="di-task-dot"></span>
+                    <div class="di-task-copy">
+                      <div class="di-task-headline" id="diTaskHeadline">Semua tugas selesai</div>
+                      <div class="di-task-sub" id="diTaskSub">Nikmati harimu</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Page 5: Quick Controls -->
+            <div class="di-pane" id="diPaneControls" role="tabpanel" hidden>
+              <div class="di-quick-grid">
+                <button type="button" class="di-tile-btn" id="diToggleRailBtn">Panel Kiri</button>
+                <button type="button" class="di-tile-btn" id="diTogglePetBtn">Pet Animasi</button>
+                <button type="button" class="di-tile-btn" id="diAddNoteBtn">+ Sticky Note</button>
+                <div class="di-tile-stat" id="diBattFull">Baterai --</div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="di-nav-arrow" id="diNextPageBtn" aria-label="Halaman berikutnya">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <!-- Bottom Centered Icon Pill Dock -->
+        <div class="di-dock" id="diTabs" role="tablist" aria-label="Menu Dynamic Island">
+          <button type="button" class="di-dock-btn active" data-di-tab="media" role="tab" aria-selected="true" title="Media & Lirik">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          </button>
+          <button type="button" class="di-dock-btn" data-di-tab="shelf" role="tab" aria-selected="false" title="Rak Cepat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+          </button>
+          <button type="button" class="di-dock-btn" data-di-tab="pomodoro" role="tab" aria-selected="false" title="Pomodoro & Ambient">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M9 2h6"></path></svg>
+          </button>
+          <button type="button" class="di-dock-btn" data-di-tab="today" role="tab" aria-selected="false" title="Hari Ini">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </button>
+          <button type="button" class="di-dock-btn" data-di-tab="controls" role="tab" aria-selected="false" title="Kontrol Cepat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-left-bar">
+    <button type="button" class="rail-toggle glass" id="railToggleBtn" aria-label="Sembunyikan atau tampilkan panel kiri" title="Sembunyikan atau tampilkan panel (H)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+        <line x1="9" y1="3" x2="9" y2="21"></line>
+      </svg>
+      <span id="railToggleLabel">Sembunyikan</span>
+    </button>
+    <div class="mood-bar glass" id="moodBar" aria-label="Preset suasana cepat">
+      <button type="button" class="mood-btn" data-mood="kerja">Kerja</button>
+      <button type="button" class="mood-btn" data-mood="kuliah">Kuliah</button>
+      <button type="button" class="mood-btn" data-mood="santai">Santai</button>
+    </div>
+  </div>
+
+  <div class="np-dock" id="npDock" hidden>
+    <section class="am-shell glass" id="nowPlayingCard" aria-label="Apple Music Now Playing">
+      <div class="am-ambient" id="amAmbient" aria-hidden="true"></div>
+
+      <div class="am-left-col">
+        <div class="am-header">
+          <div class="np-art" id="npArt">
+            <img id="npThumb" class="np-thumb" alt="Cover album" hidden />
+            <svg id="npFallbackIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div class="np-info">
+            <div class="np-app-row">
+              <span class="np-app" id="npApp">Music</span>
+              <span class="np-eq" id="npEq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="np-title" id="npTitle">Tidak ada media</div>
+            <div class="np-artist" id="npArtist"></div>
+          </div>
+          <div class="np-controls">
+            <button type="button" class="np-btn" id="npPrevBtn" aria-label="Sebelumnya" title="Sebelumnya">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"></path>
+              </svg>
+            </button>
+            <button type="button" class="np-btn np-play" id="npPlayBtn" aria-label="Putar atau jeda" title="Putar atau jeda">
+              <svg id="npPlayIcon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+              </svg>
+            </button>
+            <button type="button" class="np-btn" id="npNextBtn" aria-label="Berikutnya" title="Berikutnya">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"></path>
+              </svg>
+            </button>
+            <button type="button" class="np-btn" id="npLyricsBtn" aria-label="Tampilkan lirik" title="Lirik Apple Music">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <line x1="8" y1="9" x2="16" y2="9"></line>
+                <line x1="8" y1="13" x2="13" y2="13"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="am-progress" id="amProgressWrap" hidden>
+          <div class="am-bar-track">
+            <div class="am-bar-fill" id="amBarFill"></div>
+          </div>
+          <div class="am-times">
+            <span id="amElapsed">0:00</span>
+            <span id="amRemaining">-0:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lyrics-panel" id="lyricsPanel" hidden aria-label="Lirik Lagu">
+        <div class="lyrics-head">
+          <div class="lyrics-head-left">
+            <span class="am-lyrics-tag">Lirik</span>
+            <span class="am-lyrics-badge" id="lyricsBadge"></span>
+          </div>
+          <div class="lyrics-head-actions">
+            <button type="button" class="am-action" id="lyricsExpandBtn">Perbesar</button>
+            <button type="button" class="am-action" id="lyricsCloseBtn">Tutup</button>
+          </div>
+        </div>
+        <div class="lyrics-scroll" id="lyricsScroll">
+          <p class="lyrics-empty" id="lyricsEmpty">Memuat lirik...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main class="left-rail" id="leftRail">
+    <header class="hero">
+      <p class="date-line" id="dateLine"></p>
+      <h1 class="clock" id="clock" aria-live="off">00:00</h1>
+      <div class="hero-meta">
+        <p class="greeting" id="greeting"></p>
+        <div class="weather-pill glass" id="weatherPill" hidden>
+          <span class="weather-icon" id="weatherIcon" aria-hidden="true"></span>
+          <span id="weatherText">Memuat cuaca...</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="search-wrap" aria-label="Pencarian cepat">
+      <form class="search-bar glass" id="searchForm" autocomplete="off">
+        <button type="button" class="engine-btn" id="engineBtn" title="Ganti mesin pencari" aria-label="Ganti mesin pencari">
+          <span class="engine-badge" id="engineLabel">Google</span>
+        </button>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Cari, hitung 15000*12, atau lompat ke situs..."
+          spellcheck="false"
+          autofocus
+        />
+        <kbd class="shortcut-hint" aria-hidden="true">/</kbd>
+      </form>
+      <div class="spotlight-menu glass" id="spotlightMenu" hidden role="listbox" aria-label="Hasil cepat Spotlight"></div>
+    </section>
+
+    <section class="shortcuts-panel">
+      <div class="panel-head">
+        <div class="group-tabs" id="groupTabs" role="tablist" aria-label="Grup pintasan">
+          <button type="button" class="group-tab active" data-group="all" role="tab" aria-selected="true">Semua</button>
+          <button type="button" class="group-tab" data-group="Kerja" role="tab" aria-selected="false">Kerja</button>
+          <button type="button" class="group-tab" data-group="Kuliah" role="tab" aria-selected="false">Kuliah</button>
+          <button type="button" class="group-tab" data-group="Santai" role="tab" aria-selected="false">Santai</button>
+        </div>
+        <button type="button" class="text-action" id="addShortcutBtn">+ Tambah</button>
+      </div>
+      <div class="shortcuts-grid" id="shortcutsGrid"></div>
+    </section>
+
+    <aside class="right-panel glass" id="rightPanel" aria-label="Panel produktivitas">
+      <div class="segmented-control seg-4" id="widgetTabs" role="tablist" aria-label="Pilih widget">
+        <button type="button" class="seg-btn active" data-widget="focus" role="tab" aria-selected="true">Fokus</button>
+        <button type="button" class="seg-btn" data-widget="timer" role="tab" aria-selected="false">Timer</button>
+        <button type="button" class="seg-btn" data-widget="notes" role="tab" aria-selected="false">Catatan</button>
+        <button type="button" class="seg-btn" data-widget="events" role="tab" aria-selected="false">Acara</button>
+      </div>
+
+      <div class="widget-pane" id="pane-focus" role="tabpanel">
+        <div class="pane-subhead">
+          <span class="panel-label">Target Hari Ini</span>
+          <span class="mono-meta" id="focusCount">0/0</span>
+        </div>
+        <ul class="task-list" id="taskList"></ul>
+        <form class="task-form" id="taskForm" autocomplete="off">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Tambah tugas singkat..."
+            maxlength="80"
+          />
+        </form>
+      </div>
+
+      <div class="widget-pane" id="pane-timer" role="tabpanel" hidden>
+        <div class="timer-modes" id="timerModes">
+          <button type="button" class="mini-pill active" data-minutes="25" data-mode="focus">Fokus 25m</button>
+          <button type="button" class="mini-pill" data-minutes="5" data-mode="short">Istirahat 5m</button>
+          <button type="button" class="mini-pill" data-minutes="15" data-mode="long">Panjang 15m</button>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-progress-track" aria-hidden="true">
+          <div class="timer-progress-fill" id="timerProgress"></div>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="pill primary-pill" id="timerToggleBtn">Mulai</button>
+          <button type="button" class="pill subtle-pill" id="timerResetBtn">Reset</button>
+        </div>
+
+        <div class="ambient-box">
+          <div class="pane-subhead">
+            <span class="panel-label">Suara Fokus Offline</span>
+            <span class="mono-meta" id="ambientVolLabel">40%</span>
+          </div>
+          <div class="ambient-pills" id="ambientPills">
+            <button type="button" class="mini-pill active" data-ambient="off">Mati</button>
+            <button type="button" class="mini-pill" data-ambient="rain">Hujan</button>
+            <button type="button" class="mini-pill" data-ambient="brown">Brown</button>
+            <button type="button" class="mini-pill" data-ambient="wind">Angin</button>
+          </div>
+          <input type="range" id="ambientVolume" class="ios-range ambient-slider" min="5" max="100" step="5" value="40" aria-label="Volume suara fokus" />
+        </div>
+      </div>
+
+      <div class="widget-pane" id="pane-notes" role="tabpanel" hidden>
+        <div class="pane-subhead">
+          <span class="panel-label">Catatan Cepat</span>
+          <button type="button" class="text-action" id="copyNoteBtn">Salin</button>
+        </div>
+        <textarea
+          id="quickNote"
+          class="note-area"
+          placeholder="Tulis ide, link, atau catatan singkat di sini..."
+          spellcheck="false"
+        ></textarea>
+        <div class="note-footer">
+          <span class="mono-meta" id="noteMeta">0 karakter</span>
+          <span class="mono-meta" id="noteSaved">Tersimpan</span>
+        </div>
+      </div>
+
+      <div class="widget-pane" id="pane-events" role="tabpanel" hidden>
+        <div class="pane-subhead">
+          <span class="panel-label">Countdown Acara</span>
+          <span class="mono-meta" id="eventCount">0 acara</span>
+        </div>
+        <ul class="event-list" id="eventList"></ul>
+        <form class="event-form" id="eventForm" autocomplete="off">
+          <input type="text" id="eventTitleInput" class="task-input" placeholder="Nama deadline atau acara..." maxlength="40" required />
+          <div class="event-row-add">
+            <input type="date" id="eventDateInput" class="task-input" required />
+            <button type="submit" class="pill primary-pill">Tambah</button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <div class="sticky-stage" id="stickyStage" aria-label="Sticky notes mengambang"></div>
+  <div class="pet-stage" id="petStage" aria-label="Area pet berjalan"></div>
+
+  <div class="fab-stack">
+    <button type="button" class="fab-btn glass" id="addStickyBtn" aria-label="Tambah sticky note kaca" title="Tambah Sticky Note Mengambang">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5L15.5 3Z"></path>
+        <path d="M15 3v6h6"></path>
+      </svg>
+    </button>
+    <button type="button" class="fab-btn glass" id="quickPetToggle" aria-label="Tampilkan atau sembunyikan pet" title="Tampilkan atau sembunyikan pet">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="4" r="2"></circle>
+        <circle cx="18" cy="8" r="2"></circle>
+        <circle cx="4" cy="8" r="2"></circle>
+        <path d="M7.5 14.5C7.5 12 9.5 10 12 10s4.5 2 4.5 4.5c0 2.5-1.5 4.5-4.5 4.5s-4.5-2-4.5-4.5Z"></path>
+      </svg>
+    </button>
+    <button type="button" class="fab-btn glass" id="settingsTrigger" aria-label="Pengaturan tampilan" title="Pengaturan tampilan">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="settings-drawer glass" id="settingsDrawer" aria-label="Pengaturan" hidden>
+    <div class="drawer-head">
+      <h2>Pengaturan</h2>
+      <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Tutup pengaturan">Selesai</button>
+    </div>
+
+    <div class="drawer-section-label">Pet Pendamping</div>
+
+    <div class="drawer-group">
+      <div class="url-row">
+        <select id="newPetType" class="drawer-input drawer-select">
+          <option value="march7">March 7th (Star Rail)</option>
+          <option value="aqua">Minato Aqua (Hololive Pixel)</option>
+          <option value="chiikawa">Chiikawa (Chibi)</option>
+          <option value="cirno">Cirno (Touhou)</option>
+          <option value="cyrene">Cyrene (Star Rail)</option>
+          <option value="chibi">Anime Chibi</option>
+        </select>
+        <button type="button" class="pill primary-pill" id="addBuiltInPetBtn">+ Tambah</button>
+      </div>
+      <div class="wallpaper-actions">
+        <label class="pill file-pill" for="customPetFile">Upload GIF atau PNG</label>
+        <input type="file" id="customPetFile" accept="image/gif,image/png,image/webp" hidden />
+      </div>
+      <div class="url-row">
+        <input type="url" id="customPetUrlInput" class="drawer-input" placeholder="Atau tempel URL GIF anime langsung..." />
+        <button type="button" class="pill" id="addPetUrlBtn">Tambah</button>
+      </div>
+      <div class="pet-list" id="petConfigList"></div>
+    </div>
+
+    <div class="drawer-group">
+      <div class="slider-head">
+        <label class="group-title" for="petSizeRange">Ukuran Pet</label>
+        <span class="mono-meta" id="petSizeValue">96 px</span>
+      </div>
+      <input type="range" id="petSizeRange" class="ios-range" min="64" max="160" step="4" value="96" />
+    </div>
+
+    <div class="drawer-group toggle-row">
+      <span>Tampilkan Nama Pet</span>
+      <input type="checkbox" id="togglePetNames" class="ios-switch" checked />
+    </div>
+
+    <div class="drawer-group toggle-row">
+      <span>Pet Ikuti Kursor</span>
+      <input type="checkbox" id="togglePetFollow" class="ios-switch" checked />
+    </div>
+
+    <div class="drawer-section-label">Tampilan dan Wallpaper</div>
+
+    <div class="drawer-group">
+      <label class="group-title">Tema Latar</label>
+      <div class="theme-pills" id="themePills">
+        <button type="button" class="pill" data-theme-choice="dusk">Dusk</button>
+        <button type="button" class="pill" data-theme-choice="mist">Mist</button>
+        <button type="button" class="pill" data-theme-choice="obsidian">Obsidian</button>
+      </div>
+    </div>
+
+    <div class="drawer-group">
+      <label class="group-title" for="wallpaperFile">Wallpaper Gambar atau Video</label>
+      <div class="wallpaper-actions">
+        <label class="pill file-pill" for="wallpaperFile">Upload File</label>
+        <input type="file" id="wallpaperFile" accept="image/*,video/mp4,video/webm" hidden />
+        <button type="button" class="pill subtle-pill" id="clearWallpaperBtn">Reset</button>
+      </div>
+      <div class="url-row">
+        <input type="url" id="wallpaperUrlInput" class="drawer-input" placeholder="Atau tempel URL MP4, WebM, atau gambar..." />
+        <button type="button" class="pill" id="applyUrlBtn">Pakai</button>
+      </div>
+      <p class="helper-text" id="wallpaperStatus">Mendukung MP4, WebM, JPG, PNG, WebP. Video otomatis jeda saat pindah tab.</p>
+    </div>
+
+    <div class="drawer-group">
+      <div class="slider-head">
+        <label class="group-title" for="blurRange">Blur Latar</label>
+        <span class="mono-meta" id="blurValue">0 px</span>
+      </div>
+      <input type="range" id="blurRange" class="ios-range" min="0" max="24" step="1" value="0" />
+    </div>
+
+    <div class="drawer-group">
+      <div class="slider-head">
+        <label class="group-title" for="dimRange">Kegelapan Latar</label>
+        <span class="mono-meta" id="dimValue">25%</span>
+      </div>
+      <input type="range" id="dimRange" class="ios-range" min="0" max="75" step="5" value="25" />
+    </div>
+
+    <div class="drawer-group">
+      <label class="group-title" for="cityInput">Kota Cuaca</label>
+      <div class="url-row">
+        <input type="text" id="cityInput" class="drawer-input" placeholder="Misal Jakarta, Bandung" maxlength="40" />
+        <button type="button" class="pill" id="saveCityBtn">Atur</button>
+      </div>
+    </div>
+
+    <div class="drawer-group">
+      <label class="group-title" for="userNameInput">Nama Sapaan</label>
+      <input type="text" id="userNameInput" class="drawer-input" placeholder="Opsional, misal Vaii" maxlength="32" />
+    </div>
+
+    <div class="drawer-group toggle-row">
+      <span>Tampilkan Cuaca</span>
+      <input type="checkbox" id="toggleWeather" class="ios-switch" checked />
+    </div>
+
+    <div class="drawer-group toggle-row">
+      <span>Format 24 Jam</span>
+      <input type="checkbox" id="toggle24h" class="ios-switch" checked />
+    </div>
+
+    <div class="drawer-group toggle-row">
+      <span>Tampilkan Detik</span>
+      <input type="checkbox" id="toggleSeconds" class="ios-switch" />
+    </div>
+
+    <div class="drawer-group toggle-row">
+      <span>Panel Produktivitas</span>
+      <input type="checkbox" id="toggleRightPanel" class="ios-switch" checked />
+    </div>
+
+    <div class="drawer-section-label">Cadangan Data</div>
+
+    <div class="drawer-group">
+      <div class="wallpaper-actions">
+        <button type="button" class="pill" id="exportBackupBtn">Ekspor JSON</button>
+        <label class="pill file-pill" for="importBackupFile">Impor JSON</label>
+        <input type="file" id="importBackupFile" accept="application/json,.json" hidden />
+      </div>
+      <p class="helper-text">Menyimpan pintasan, grup, catatan, tugas, daftar pet, dan preferensi tema.</p>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <form class="modal glass" id="shortcutModal" autocomplete="off">
+      <h3 id="modalTitle">Tambah Pintasan</h3>
+      <div class="drawer-group">
+        <label class="group-title" for="scName">Nama</label>
+        <input type="text" id="scName" class="drawer-input" placeholder="YouTube" required maxlength="24" />
+      </div>
+      <div class="drawer-group">
+        <label class="group-title" for="scUrl">Alamat URL</label>
+        <input type="text" id="scUrl" class="drawer-input" placeholder="https://youtube.com" required />
+      </div>
+      <div class="drawer-group">
+        <label class="group-title" for="scGroup">Grup</label>
+        <select id="scGroup" class="drawer-input drawer-select">
+          <option value="Kerja">Kerja</option>
+          <option value="Kuliah">Kuliah</option>
+          <option value="Santai">Santai</option>
+        </select>
+      </div>
+      <div class="drawer-group">
+        <label class="group-title" for="scIconUrl">URL Logo Kustom (Opsional)</label>
+        <input type="url" id="scIconUrl" class="drawer-input" placeholder="Kosongkan untuk ambil otomatis dari situs" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="pill subtle-pill" id="cancelModalBtn">Batal</button>
+        <button type="submit" class="pill primary-pill">Simpan</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="ctx-menu glass" id="shortcutCtxMenu" hidden role="menu" aria-label="Menu pintasan">
+    <button type="button" class="ctx-item" data-ctx="newtab" role="menuitem">Buka di Tab Baru</button>
+    <button type="button" class="ctx-item" data-ctx="edit" role="menuitem">Edit Pintasan</button>
+    <button type="button" class="ctx-item is-danger" data-ctx="delete" role="menuitem">Hapus Pintasan</button>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="pets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
